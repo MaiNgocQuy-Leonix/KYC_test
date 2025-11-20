@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_crm_lead_form_kyc" model="ir.ui.view">
+        <field name="name">crm.lead.form.kyc</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Chèn tab KYC trước tab Contacts -->
+            <xpath expr="//page[@name='lead']" position="before">
+                <page string="KYC" name="kyc_tab">
+
+                    <!-- KHÔNG dùng group để giống y Notes -->
+                    <field name="kyc_info" widget="html" class="oe_inline" style="min-height:300px;"/>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
